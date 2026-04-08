@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot for Pots — Plants, Pots & Ceramics | Chennai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #4a6741;
+    --sage-dark: #354d2f;
+    --sage-light: #7a9e70;
+    --sage-pale: #e8f0e4;
+    --terra: #c1633a;
+    --terra-dark: #9e4d2a;
+    --terra-light: #e8855e;
+    --cream: #faf7f2;
+    --warm: #f5f0e8;
+    --gold: #c9a84c;
+    --dark: #1e2419;
+    --mid: #4a4a3a;
+    --light-text: #888;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: var(--cream);
+    border-bottom: 1px solid #e0d8cc;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--sage); letter-spacing: 1px; font-weight: 700;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; background: var(--sage);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 17px;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--mid); letter-spacing: 0.4px; transition: color .2s; }
+  .nav-links a:hover { color: var(--sage); }
+  .nav-cta {
+    background: var(--terra); color: #fff;
+    border: none; padding: 10px 22px; border-radius: 30px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--terra-dark); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .hamburger span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: all .3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0;
+    background: var(--cream); border-bottom: 1px solid #e0d8cc;
+    padding: 20px 5%; flex-direction: column; gap: 16px; z-index: 999;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 15px; color: var(--mid); padding: 4px 0; border-bottom: 1px solid #e8e0d0; }
+
+  /* ── HERO ── */
+  .hero { min-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-left {
+    background: var(--sage); padding: 80px 6% 80px 8%;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::after {
+    content: ''; position: absolute; right: -50px; top: 0; bottom: 0; width: 100px;
+    background: var(--sage);
+    clip-path: polygon(0 0, 0 100%, 60% 100%, 100% 50%, 60% 0);
+    z-index: 1;
+  }
+  .hero-tag { color: rgba(255,255,255,0.6); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(40px, 5vw, 64px); color: #fff; line-height: 1.1; margin-bottom: 22px; }
+  .hero h1 em { color: #b8d4a0; font-style: italic; }
+  .hero-sub { color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.75; max-width: 380px; margin-bottom: 38px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: var(--sage); border: none; padding: 14px 28px; border-radius: 30px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: transform .15s; }
+  .btn-white:hover { transform: translateY(-2px); }
+  .btn-outline-white { border: 1.5px solid rgba(255,255,255,0.5); color: #fff; background: transparent; padding: 14px 28px; border-radius: 30px; font-size: 14px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: border-color .2s; }
+  .btn-outline-white:hover { border-color: #fff; }
+  .hero-card {
+    position: absolute; bottom: 36px; left: 8%; right: 6%;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25); border-radius: 14px;
+    padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; z-index: 2;
+  }
+  .hero-card-label { font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .hero-card-title { font-size: 14px; color: #fff; font-weight: 500; }
+  .hero-card-btn { background: var(--terra); color: #fff; font-size: 11px; padding: 7px 16px; border-radius: 20px; cursor: pointer; white-space: nowrap; }
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #2d4a28 0%, #4a7a3d 50%, #6b9e5e 100%);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+  }
+  .hero-img-cell {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; position: relative; overflow: hidden;
+  }
+  .hero-img-cell img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-img-cell .ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .hero-img-cell .ph span { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+  .c1 { background: rgba(255,255,255,0.04); }
+  .c2 { background: rgba(0,0,0,0.12); }
+  .c3 { background: rgba(0,0,0,0.08); }
+  .c4 { background: rgba(255,255,255,0.06); }
+
+  /* ── MARQUEE ── */
+  .marquee-bar { background: var(--terra); padding: 13px 0; overflow: hidden; white-space: nowrap; }
+  .marquee-inner { display: inline-block; animation: marquee 22s linear infinite; }
+  .marquee-inner span { color: #fff; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; margin: 0 36px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 90px 8%; }
+  .sec-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--terra); margin-bottom: 12px; }
+  .sec-title { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; margin-bottom: 50px; }
+  .sec-title em { color: var(--sage); font-style: italic; }
+
+  /* ── CATEGORIES ── */
+  .cats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .cat-card {
+    border-radius: 20px; overflow: hidden; position: relative;
+    aspect-ratio: 3/4; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 24px; cursor: pointer;
+    transition: transform .25s;
+  }
+  .cat-card:hover { transform: translateY(-6px); }
+  .cat-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 60%); z-index: 1; }
+  .cat-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 90px; }
+  .cat-bg img { width: 100%; height: 100%; object-fit: cover; }
+  .cat-bg .ph-label { position: absolute; bottom: 50%; font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+  .bg1 { background: linear-gradient(135deg, #2d5a1e, #5a9e3d); }
+  .bg2 { background: linear-gradient(135deg, #1e3d2d, #3d7a5a); }
+  .bg3 { background: linear-gradient(135deg, #6b3a1e, #b07040); }
+  .bg4 { background: linear-gradient(135deg, #3d2d1e, #7a5a3d); }
+  .cat-badge { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.2); color: #fff; font-size: 10px; padding: 4px 11px; border-radius: 20px; z-index: 2; letter-spacing: 0.5px; }
+  .cat-card h3 { position: relative; z-index: 2; font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; margin-bottom: 5px; }
+  .cat-card p { position: relative; z-index: 2; font-size: 11px; color: rgba(255,255,255,0.65); letter-spacing: 1.2px; text-transform: uppercase; }
+
+  /* ── FEATURED PRODUCTS ── */
+  .featured { background: var(--warm); }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .product-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e8e0d0; transition: transform .2s, box-shadow .2s; }
+  .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(74,103,65,0.12); }
+  .product-img {
+    height: 220px; display: flex; align-items: center; justify-content: center;
+    font-size: 70px; position: relative; overflow: hidden;
+  }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; }
+  .product-img .ph-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .product-img .ph-overlay span { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-align: center; padding: 0 20px; }
+  .pi1 { background: linear-gradient(135deg, #e8f4e0, #c5e0b0); }
+  .pi2 { background: linear-gradient(135deg, #f0e0d0, #e0c0a0); }
+  .pi3 { background: linear-gradient(135deg, #e0e8f0, #c0d0e8); }
+  .pi4 { background: linear-gradient(135deg, #f0e8d0, #e0cc9a); }
+  .pi5 { background: linear-gradient(135deg, #e8d0e0, #d0a8c0); }
+  .pi6 { background: linear-gradient(135deg, #d0e8d0, #a0c8a0); }
+  .p-badge { position: absolute; top: 12px; left: 12px; background: var(--terra); color: #fff; font-size: 10px; padding: 4px 11px; border-radius: 12px; letter-spacing: 0.8px; text-transform: uppercase; }
+  .p-badge.new { background: var(--sage); }
+  .p-badge.hot { background: var(--gold); color: var(--dark); }
+  .product-info { padding: 18px 20px; }
+  .product-info h4 { font-weight: 500; font-size: 15px; margin-bottom: 4px; font-family: 'DM Sans', sans-serif; }
+  .product-info p { font-size: 12px; color: var(--light-text); margin-bottom: 16px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-family: 'Playfair Display', serif; font-size: 21px; color: var(--sage); }
+  .add-btn { background: var(--sage); color: #fff; border: none; padding: 9px 18px; border-radius: 20px; font-size: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .2s; }
+  .add-btn:hover { background: var(--sage-dark); }
+  .view-all-wrap { text-align: center; margin-top: 44px; }
+  .btn-terra-outline { border: 1.5px solid var(--terra); color: var(--terra); background: transparent; padding: 13px 34px; border-radius: 30px; font-size: 14px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+  .btn-terra-outline:hover { background: var(--terra); color: #fff; }
+
+  /* ── ABOUT / SPLIT ── */
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+  .split-img {
+    background: linear-gradient(135deg, #2d4a28, #5a8e4a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 110px; position: relative; overflow: hidden; min-height: 400px;
+  }
+  .split-img img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .split-img .ph-center { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .split-img .ph-center span { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+  .split-img-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px; background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); z-index: 2; }
+  .split-img-overlay p { color: rgba(255,255,255,0.85); font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; }
+  .split-content { padding: 70px 6%; display: flex; flex-direction: column; justify-content: center; background: var(--cream); }
+  .split-content p { color: var(--mid); line-height: 1.8; margin: 16px 0 30px; font-size: 15px; }
+  .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 34px; }
+  .feat { display: flex; align-items: flex-start; gap: 12px; }
+  .feat-icon { width: 34px; height: 34px; background: var(--sage-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .feat-text h5 { font-size: 13px; font-weight: 500; margin-bottom: 2px; font-family: 'DM Sans', sans-serif; }
+  .feat-text p { font-size: 12px; color: var(--light-text); margin: 0; }
+  .btn-terra { background: var(--terra); color: #fff; border: none; padding: 14px 32px; border-radius: 30px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .2s; display: inline-block; }
+  .btn-terra:hover { background: var(--terra-dark); }
+  .split-2 .split-img { background: linear-gradient(135deg, #5a3a1e, #9e6030); }
+
+  /* ── CERAMICS ── */
+  .ceramics { background: var(--sage); }
+  .ceramics .sec-tag { color: rgba(255,255,255,0.6); }
+  .ceramics .sec-title { color: #fff; margin-bottom: 36px; }
+  .ceramics .sec-title em { color: #b8d4a0; }
+  .ceramics-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-bottom: 36px; }
+  .ceram-cell {
+    background: rgba(255,255,255,0.1); border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 90px; overflow: hidden; position: relative; min-height: 200px;
+  }
+  .ceram-cell img { width: 100%; height: 100%; object-fit: cover; }
+  .ceram-cell .ph-c { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .ceram-cell .ph-c span { font-size: 10px; color: rgba(255,255,255,0.45); letter-spacing: 1px; }
+  .ceram-hero { min-height: 380px; }
+  .ceram-stack { display: flex; flex-direction: column; gap: 16px; }
+  .ceram-stack .ceram-cell { flex: 1; min-height: 182px; }
+  .ceram-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ceram-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 22px; }
+  .ceram-card h4 { color: #fff; font-weight: 500; margin-bottom: 8px; font-size: 16px; font-family: 'Playfair Display', serif; }
+  .ceram-card p { color: rgba(255,255,255,0.6); font-size: 13px; line-height: 1.6; margin-bottom: 14px; }
+  .ceram-link { color: #b8d4a0; font-size: 12px; letter-spacing: 0.5px; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: #fff; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .review-card { background: var(--warm); border-radius: 16px; padding: 28px; border: 1px solid #e8e0d0; }
+  .stars { color: var(--terra); font-size: 14px; margin-bottom: 14px; letter-spacing: 3px; }
+  .review-card blockquote { font-size: 14px; line-height: 1.75; color: var(--mid); margin-bottom: 18px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 500; flex-shrink: 0; }
+  .reviewer-name { font-size: 13px; font-weight: 500; }
+  .reviewer-loc { font-size: 11px; color: var(--light-text); }
+
+  /* ── NEWSLETTER ── */
+  .newsletter { background: var(--terra); padding: 70px 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .nl-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 36px); color: #fff; margin-bottom: 10px; }
+  .nl-text p { color: rgba(255,255,255,0.8); font-size: 15px; line-height: 1.6; }
+  .nl-form { display: flex; gap: 10px; }
+  .nl-input { flex: 1; padding: 14px 20px; border-radius: 30px; border: none; font-size: 14px; background: rgba(255,255,255,0.2); color: #fff; font-family: 'DM Sans', sans-serif; outline: none; }
+  .nl-input::placeholder { color: rgba(255,255,255,0.6); }
+  .nl-btn { background: #fff; color: var(--terra); border: none; padding: 14px 26px; border-radius: 30px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; white-space: nowrap; transition: transform .15s; }
+  .nl-btn:hover { transform: translateY(-2px); }
+  .nl-note { color: rgba(255,255,255,0.5); font-size: 12px; margin-top: 10px; }
+
+  /* ── INSTA STRIP ── */
+  .insta-strip { background: var(--dark); padding: 50px 8%; }
+  .insta-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .insta-header h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; }
+  .insta-header a { color: rgba(255,255,255,0.5); font-size: 13px; letter-spacing: 0.5px; }
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .insta-cell {
+    aspect-ratio: 1; background: rgba(255,255,255,0.06); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; overflow: hidden; position: relative; cursor: pointer;
+  }
+  .insta-cell img { width: 100%; height: 100%; object-fit: cover; }
+  .insta-cell .ph-i { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .insta-cell .ph-i span { font-size: 9px; color: rgba(255,255,255,0.35); letter-spacing: 0.8px; }
+  .insta-cell::after { content: '📸'; position: absolute; inset: 0; background: rgba(74,103,65,0.7); display: flex; align-items: center; justify-content: center; font-size: 22px; opacity: 0; transition: opacity .2s; }
+  .insta-cell:hover::after { opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--dark); padding: 60px 8% 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+  .foot-logo { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--sage-light); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .foot-desc { color: rgba(255,255,255,0.4); font-size: 13px; line-height: 1.8; margin-bottom: 22px; }
+  .socials { display: flex; gap: 10px; }
+  .social-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; transition: background .2s; color: rgba(255,255,255,0.6); }
+  .social-btn:hover { background: rgba(255,255,255,0.15); }
+  footer h4 { color: rgba(255,255,255,0.7); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; font-family: 'DM Sans', sans-serif; margin-bottom: 18px; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 11px; }
+  footer ul li a { color: rgba(255,255,255,0.45); font-size: 13px; transition: color .2s; }
+  footer ul li a:hover { color: rgba(255,255,255,0.9); }
+  .foot-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 22px; text-align: center; color: rgba(255,255,255,0.25); font-size: 12px; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 2000;
+    width: 56px; height: 56px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    cursor: pointer; font-size: 26px; transition: transform .2s, box-shadow .2s;
+    text-decoration: none;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .wa-tooltip {
+    position: absolute; right: 66px; background: var(--dark); color: #fff;
+    font-size: 12px; padding: 6px 12px; border-radius: 8px; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .wa-float:hover .wa-tooltip { opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .cats-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .ceramics-grid { grid-template-columns: 1fr 1fr; }
+    .ceram-hero { grid-column: 1 / -1; min-height: 260px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .insta-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { min-height: 320px; }
+    .hero-left { padding: 60px 6%; }
+    .hero-left::after { display: none; }
+    .hero-card { position: relative; bottom: auto; left: auto; right: auto; margin-top: 28px; }
+    section { padding: 60px 6%; }
+    .split { grid-template-columns: 1fr; }
+    .split-img { min-height: 280px; }
+    .split-content { padding: 44px 6%; }
+    .newsletter { grid-template-columns: 1fr; gap: 28px; }
+    .nl-form { flex-direction: column; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .ceram-info { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    .feats { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .cats-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .ceramics-grid { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🪴</div>
+    SPOT FOR POTS
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories">Outdoor Plants</a></li>
+    <li><a href="#categories">Indoor Plants</a></li>
+    <li><a href="#categories">Pots & Planters</a></li>
+    <li><a href="#ceramics">Ceramics</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#categories" onclick="closeMenu()">Outdoor Plants</a>
+  <a href="#categories" onclick="closeMenu()">Indoor Plants</a>
+  <a href="#categories" onclick="closeMenu()">Pots & Planters</a>
+  <a href="#ceramics" onclick="closeMenu()">Ceramics</a>
+  <a href="#about" onclick="closeMenu()">About Us</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Chennai's Favourite Plant Store</div>
+    <h1>Every Home<br>Deserves a<br><em>Garden</em></h1>
+    <p class="hero-sub">Curated plants, hand-picked pots, and artisan ceramics — everything you need to bring nature inside and outside your home.</p>
+    <div class="hero-btns">
+      <button class="btn-white" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Collection</button>
+      <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="btn-outline-white">View on Instagram</a>
+    </div>
+    <div class="hero-card">
+      <div>
+        <div class="hero-card-label">Most Loved This Season</div>
+        <div class="hero-card-title">Terracotta Collection 2025</div>
+      </div>
+      <div class="hero-card-btn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore →</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- REPLACE EACH CELL WITH YOUR BEST INSTAGRAM PRODUCT PHOTOS -->
+    <div class="hero-img-cell c1">
+      <!-- [REPLACE WITH OUTDOOR PLANT PHOTO] -->
+      <div class="ph"><span style="font-size:70px">🌿</span><span>OUTDOOR PLANT PHOTO</span></div>
+    </div>
+    <div class="hero-img-cell c2">
+      <!-- [REPLACE WITH TERRACOTTA POT PHOTO] -->
+      <div class="ph"><span style="font-size:70px">🪴</span><span>POT PHOTO</span></div>
+    </div>
+    <div class="hero-img-cell c3">
+      <!-- [REPLACE WITH INDOOR PLANT PHOTO] -->
+      <div class="ph"><span style="font-size:70px">🌱</span><span>INDOOR PLANT PHOTO</span></div>
+    </div>
+    <div class="hero-img-cell c4">
+      <!-- [REPLACE WITH CERAMIC / FLOWER PHOTO] -->
+      <div class="ph"><span style="font-size:70px">🌺</span><span>CERAMIC PHOTO</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span>🌿 Indoor Plants</span><span>🪴 Terracotta Pots</span><span>🌸 Seasonal Blooms</span><span>🏺 Handcrafted Ceramics</span><span>🌵 Succulents</span><span>🌳 Outdoor Gardens</span><span>🎁 Plant Gift Sets</span>
+    <span>🌿 Indoor Plants</span><span>🪴 Terracotta Pots</span><span>🌸 Seasonal Blooms</span><span>🏺 Handcrafted Ceramics</span><span>🌵 Succulents</span><span>🌳 Outdoor Gardens</span><span>🎁 Plant Gift Sets</span>
+  </div>
+</div>
+
+<!-- ══════════ CATEGORIES ══════════ -->
+<section id="categories">
+  <div class="sec-tag">Browse by Category</div>
+  <div class="sec-title">Find Your <em>Perfect</em> Green</div>
+  <div class="cats-grid">
+    <div class="cat-card">
+      <div class="cat-bg bg1">
+        <!-- [REPLACE WITH OUTDOOR PLANTS PHOTO] -->
+        🌳
+      </div>
+      <span class="cat-badge">42 Items</span>
+      <h3>Outdoor Plants</h3>
+      <p>Trees · Shrubs · Climbers</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg bg2">
+        <!-- [REPLACE WITH INDOOR PLANTS PHOTO] -->
+        🌿
+      </div>
+      <span class="cat-badge">68 Items</span>
+      <h3>Indoor Plants</h3>
+      <p>Low Light · Air Purifying</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg bg3">
+        <!-- [REPLACE WITH POTS PHOTO] -->
+        🪴
+      </div>
+      <span class="cat-badge">95 Items</span>
+      <h3>Pots & Planters</h3>
+      <p>Terracotta · Ceramic · Metal</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg bg4">
+        <!-- [REPLACE WITH CERAMICS PHOTO] -->
+        🏺
+      </div>
+      <span class="cat-badge">34 Items</span>
+      <h3>Home Ceramics</h3>
+      <p>Vases · Crockery · Decor</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FEATURED PRODUCTS ══════════ -->
+<section class="featured" id="products">
+  <div class="sec-tag">Handpicked for You</div>
+  <div class="sec-title">Featured <em>Products</em></div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img pi1">
+        <!-- [REPLACE WITH MONSTERA PHOTO] -->
+        <div class="ph-overlay"><span style="font-size:60px">🌿</span><span>MONSTERA PHOTO</span></div>
+        <span class="p-badge">Bestseller</span>
+      </div>
+      <div class="product-info">
+        <h4>Monstera Deliciosa</h4>
+        <p>Swiss Cheese Plant · Medium</p>
+        <div class="product-footer">
+          <span class="price">₹599</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pi2">
+        <!-- [REPLACE WITH TERRACOTTA POT PHOTO] -->
+        <div class="ph-overlay"><span style="font-size:60px">🪴</span><span>TERRACOTTA POT PHOTO</span></div>
+        <span class="p-badge new">New</span>
+      </div>
+      <div class="product-info">
+        <h4>Hand-thrown Terracotta Pot</h4>
+        <p>Artisan Made · 8 inch</p>
+        <div class="product-footer">
+          <span class="price">₹349</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pi3">
+        <!-- [REPLACE WITH FIDDLE LEAF FIG PHOTO] -->
+        <div class="ph-overlay"><span style="font-size:60px">🌱</span><span>FIDDLE LEAF FIG PHOTO</span></div>
+      </div>
+      <div class="product-info">
+        <h4>Fiddle Leaf Fig</h4>
+        <p>Indoor Statement Plant</p>
+        <div class="product-footer">
+          <span class="price">₹899</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pi4">
+        <!-- [REPLACE WITH BOUGAINVILLEA PHOTO] -->
+        <div class="ph-overlay"><span style="font-size:60px">🌺</span><span>BOUGAINVILLEA PHOTO</span></div>
+        <span class="p-badge hot">Hot</span>
+      </div>
+      <div class="product-info">
+        <h4>Bougainvillea Bush</h4>
+        <p>Outdoor · Full Sun</p>
+        <div class="product-footer">
+          <span class="price">₹449</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pi5">
+        <!-- [REPLACE WITH SUCCULENT SET PHOTO] -->
+        <div class="ph-overlay"><span style="font-size:60px">🌵</span><span>SUCCULENT SET PHOTO</span></div>
+      </div>
+      <div class="product-info">
+        <h4>Cactus & Succulent Set</h4>
+        <p>5 Varieties · Low Care</p>
+        <div class="product-footer">
+          <span class="price">₹299</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pi6">
+        <!-- [REPLACE WITH MORINGA SAPLING PHOTO] -->
+        <div class="ph-overlay"><span style="font-size:60px">🌳</span><span>MORINGA SAPLING PHOTO</span></div>
+        <span class="p-badge new">New</span>
+      </div>
+      <div class="product-info">
+        <h4>Moringa Sapling</h4>
+        <p>Medicinal Plant · Outdoor</p>
+        <div class="product-footer">
+          <span class="price">₹199</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="view-all-wrap">
+    <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="btn-terra-outline">View All Products on Instagram →</a>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div class="split" id="about">
+  <div class="split-img">
+    <!-- [REPLACE WITH YOUR SHOP / GARDEN PHOTO] -->
+    <div class="ph-center"><span style="font-size:90px">🌿</span><span>SHOP / GARDEN PHOTO</span></div>
+    <div class="split-img-overlay"><p>"Rooted in Chennai, growing with you."</p></div>
+  </div>
+  <div class="split-content">
+    <div class="sec-tag">Our Story</div>
+    <h2 class="sec-title" style="margin-bottom:0;font-size:clamp(26px,3.5vw,36px)">We Help <em>Gardens</em><br>Find Their Home</h2>
+    <p>Started in Chennai, Spot for Pots was born from a love of green living. We source plants ethically from local nurseries and pair them with handcrafted pots that are as beautiful as the plants they hold.</p>
+    <div class="feats">
+      <div class="feat"><div class="feat-icon">🌱</div><div class="feat-text"><h5>Ethically Sourced</h5><p>Local nurseries only</p></div></div>
+      <div class="feat"><div class="feat-icon">🚚</div><div class="feat-text"><h5>Free Delivery</h5><p>Orders above ₹999</p></div></div>
+      <div class="feat"><div class="feat-icon">💬</div><div class="feat-text"><h5>WhatsApp Support</h5><p>Plant care help anytime</p></div></div>
+      <div class="feat"><div class="feat-icon">🔄</div><div class="feat-text"><h5>Easy Returns</h5><p>7-day guarantee</p></div></div>
+    </div>
+    <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="btn-terra">Follow Our Journey →</a>
+  </div>
+</div>
+
+<!-- ══════════ OUTDOOR SPLIT ══════════ -->
+<div class="split split-2">
+  <div class="split-content" style="background:var(--warm)">
+    <div class="sec-tag">Outdoor Spaces</div>
+    <h2 class="sec-title" style="margin-bottom:0;font-size:clamp(26px,3.5vw,36px)">Transform Your<br><em>Balcony & Garden</em></h2>
+    <p>Whether it's a 5-foot balcony or a full garden — we have the plants, pots, and expertise to turn any outdoor space into a lush sanctuary. Chennai's tropical climate is perfect for a thriving outdoor garden year-round.</p>
+    <div class="feats">
+      <div class="feat"><div class="feat-icon">☀️</div><div class="feat-text"><h5>Sun-loving Plants</h5><p>Perfect for Chennai heat</p></div></div>
+      <div class="feat"><div class="feat-icon">🏡</div><div class="feat-text"><h5>Balcony Starter Kits</h5><p>Curated sets for beginners</p></div></div>
+    </div>
+    <button class="btn-terra" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Shop Outdoor Plants</button>
+  </div>
+  <div class="split-img">
+    <!-- [REPLACE WITH OUTDOOR GARDEN / BALCONY PHOTO] -->
+    <div class="ph-center"><span style="font-size:90px">🌳</span><span>OUTDOOR GARDEN PHOTO</span></div>
+    <div class="split-img-overlay"><p>"Every balcony can be a garden."</p></div>
+  </div>
+</div>
+
+<!-- ══════════ CERAMICS ══════════ -->
+<section class="ceramics" id="ceramics">
+  <div class="sec-tag">Home & Living</div>
+  <div class="sec-title">Artisan <em>Ceramics</em> Collection</div>
+  <div class="ceramics-grid">
+    <div class="ceram-cell ceram-hero">
+      <!-- [REPLACE WITH HERO CERAMIC PHOTO — best vase or dinnerware] -->
+      <div class="ph-c"><span style="font-size:100px">🏺</span><span>HERO CERAMIC PHOTO</span></div>
+    </div>
+    <div class="ceram-stack">
+      <div class="ceram-cell">
+        <!-- [REPLACE WITH FLOWER VASE PHOTO] -->
+        <div class="ph-c"><span style="font-size:60px">🌸</span><span>VASE PHOTO</span></div>
+      </div>
+      <div class="ceram-cell">
+        <!-- [REPLACE WITH PLATES & BOWLS PHOTO] -->
+        <div class="ph-c"><span style="font-size:60px">🍽️</span><span>PLATES PHOTO</span></div>
+      </div>
+    </div>
+    <div class="ceram-stack">
+      <div class="ceram-cell">
+        <!-- [REPLACE WITH CUPS & MUGS PHOTO] -->
+        <div class="ph-c"><span style="font-size:60px">☕</span><span>CUPS PHOTO</span></div>
+      </div>
+      <div class="ceram-cell">
+        <!-- [REPLACE WITH CUTLERY / SERVEWARE PHOTO] -->
+        <div class="ph-c"><span style="font-size:60px">🥣</span><span>SERVEWARE PHOTO</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ceram-info">
+    <div class="ceram-card">
+      <h4>Flower Vases</h4>
+      <p>Handcrafted glazed vases in earthy tones — perfect for dried and fresh flowers alike.</p>
+      <a href="https://www.instagram.com/spot_for_pots" class="ceram-link" target="_blank">Shop Vases →</a>
+    </div>
+    <div class="ceram-card">
+      <h4>Dinnerware Sets</h4>
+      <p>Artisan plates, bowls, and cups — functional beauty for your everyday table.</p>
+      <a href="https://www.instagram.com/spot_for_pots" class="ceram-link" target="_blank">Shop Dinnerware →</a>
+    </div>
+    <div class="ceram-card">
+      <h4>Cutlery & Serveware</h4>
+      <p>Ceramic serving bowls, spoon rests, and more to elevate your kitchen aesthetics.</p>
+      <a href="https://www.instagram.com/spot_for_pots" class="ceram-link" target="_blank">Shop Serveware →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REVIEWS ══════════ -->
+<section class="reviews">
+  <div class="sec-tag">Customer Love</div>
+  <div class="sec-title">What Our <em>Plant Parents</em> Say</div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The terracotta pots are gorgeous — beautifully made and the plants arrived in perfect condition. My balcony has never looked better!"</blockquote>
+      <div class="reviewer">
+        <div class="avatar">P</div>
+        <div><div class="reviewer-name">Priya Menon</div><div class="reviewer-loc">Adyar, Chennai</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"I ordered the ceramic dinnerware set with some plants — everything was packaged so carefully. The quality is absolutely worth it."</blockquote>
+      <div class="reviewer">
+        <div class="avatar">R</div>
+        <div><div class="reviewer-name">Rajan Krishnamurthy</div><div class="reviewer-loc">Anna Nagar, Chennai</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <blockquote>"Fast delivery, responsive on WhatsApp, and the Monstera I got is thriving beautifully. Spot for Pots is my go-to plant store now."</blockquote>
+      <div class="reviewer">
+        <div class="avatar">A</div>
+        <div><div class="reviewer-name">Ananya Subramanian</div><div class="reviewer-loc">Velachery, Chennai</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ NEWSLETTER ══════════ -->
+<div class="newsletter">
+  <div class="nl-text">
+    <h2>Get Plant Care Tips &<br>Exclusive Offers</h2>
+    <p>Join 5,000+ plant lovers getting weekly care guides, seasonal drops, and members-only discounts.</p>
+  </div>
+  <div>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="Your email address" id="nlEmail">
+      <button class="nl-btn" onclick="handleSubscribe()">Subscribe</button>
+    </div>
+    <p class="nl-note">No spam, unsubscribe anytime. We respect your inbox.</p>
+  </div>
+</div>
+
+<!-- ══════════ INSTAGRAM STRIP ══════════ -->
+<div class="insta-strip" id="contact">
+  <div class="insta-header">
+    <h3>Follow @spot_for_pots</h3>
+    <a href="https://www.instagram.com/spot_for_pots" target="_blank">View all on Instagram →</a>
+  </div>
+  <div class="insta-grid">
+    <!-- [REPLACE EACH CELL WITH AN INSTAGRAM PHOTO] -->
+    <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="insta-cell"><div class="ph-i"><span style="font-size:28px">🌿</span><span>IG PHOTO 1</span></div></a>
+    <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="insta-cell"><div class="ph-i"><span style="font-size:28px">🪴</span><span>IG PHOTO 2</span></div></a>
+    <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="insta-cell"><div class="ph-i"><span style="font-size:28px">🌺</span><span>IG PHOTO 3</span></div></a>
+    <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="insta-cell"><div class="ph-i"><span style="font-size:28px">🏺</span><span>IG PHOTO 4</span></div></a>
+    <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="insta-cell"><div class="ph-i"><span style="font-size:28px">🌱</span><span>IG PHOTO 5</span></div></a>
+    <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="insta-cell"><div class="ph-i"><span style="font-size:28px">🌸</span><span>IG PHOTO 6</span></div></a>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="foot-logo">🪴 Spot for Pots</div>
+      <p class="foot-desc">Chennai's home for curated plants, handcrafted pots, and artisan ceramics. Making every space greener, one pot at a time.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/spot_for_pots" target="_blank" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="Facebook">📘</a>
+        <a href="#" class="social-btn" title="YouTube">▶️</a>
+        <!-- [REPLACE # WITH YOUR ACTUAL FACEBOOK AND YOUTUBE LINKS] -->
+      </div>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#categories">Indoor Plants</a></li>
+        <li><a href="#categories">Outdoor Plants</a></li>
+        <li><a href="#categories">Pots & Planters</a></li>
+        <li><a href="#ceramics">Ceramics</a></li>
+        <li><a href="https://www.instagram.com/spot_for_pots" target="_blank">Gift Sets</a></li>
+        <li><a href="https://www.instagram.com/spot_for_pots" target="_blank">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#">Plant Care Blog</a></li>
+        <li><a href="#">Beginner's Guide</a></li>
+        <li><a href="#">Outdoor Guide</a></li>
+        <li><a href="#">Watering Tips</a></li>
+        <li><a href="#">Chennai Plant FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <ul>
+        <!-- [REPLACE YOUR_NUMBER with your WhatsApp number e.g. 919876543210] -->
+        <li><a href="https://wa.me/YOUR_NUMBER" target="_blank">WhatsApp Us</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Store Location</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2025 Spot for Pots · Chennai, Tamil Nadu · Made with 🌿 and love</div>
+</footer>
+
+<!-- ══════════ WHATSAPP FLOAT ══════════ -->
+<!-- [REPLACE YOUR_NUMBER with your WhatsApp number e.g. 919876543210] -->
+<a href="https://wa.me/YOUR_NUMBER" target="_blank" class="wa-float" title="Chat with us on WhatsApp">
+  <span class="wa-tooltip">Chat with us</span>
+  💬
+</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+  function handleSubscribe() {
+    const email = document.getElementById('nlEmail').value;
+    if (!email || !email.includes('@')) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+    alert('Thank you for subscribing! 🌿 Watch your inbox for plant care tips and exclusive offers.');
+    document.getElementById('nlEmail').value = '';
+  }
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); closeMenu(); }
+    });
+  });
+  // Close mobile menu on outside click
+  document.addEventListener('click', e => {
+    const menu = document.getElementById('mobileMenu');
+    const ham = document.querySelector('.hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
